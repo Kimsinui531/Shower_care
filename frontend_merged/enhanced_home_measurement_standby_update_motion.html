@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Shower</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#dfe3e1",
+                        "surface": "#f9f9ff",
+                        "primary-container": "#4fb3bf",
+                        "surface-container-high": "#dee8ff",
+                        "on-secondary": "#ffffff",
+                        "outline": "#6e797b",
+                        "surface-variant": "#d8e3fb",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#004f56",
+                        "surface-container": "#e7eeff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#c9e8ef",
+                        "secondary-container": "#dadedb",
+                        "on-tertiary-fixed-variant": "#2f4b51",
+                        "on-secondary-fixed": "#181d1b",
+                        "on-surface": "#111c2d",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-container": "#223f45",
+                        "on-secondary-fixed-variant": "#434846",
+                        "primary-fixed": "#91f1fe",
+                        "secondary": "#5b5f5d",
+                        "outline-variant": "#bdc9ca",
+                        "secondary-fixed-dim": "#c3c7c5",
+                        "surface-tint": "#006972",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#001f23",
+                        "primary": "#006972",
+                        "inverse-on-surface": "#ecf1ff",
+                        "tertiary": "#466369",
+                        "on-secondary-container": "#5d6260",
+                        "surface-container-low": "#f0f3ff",
+                        "on-background": "#111c2d",
+                        "inverse-primary": "#74d5e1",
+                        "background": "#f9f9ff",
+                        "on-tertiary-fixed": "#001f25",
+                        "tertiary-container": "#8caab1",
+                        "tertiary-fixed-dim": "#adccd3",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-primary-container": "#004248",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#263143",
+                        "surface-dim": "#cfdaf2",
+                        "primary-fixed-dim": "#74d5e1",
+                        "on-surface-variant": "#3e494a",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "section-gap": "48px",
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "card-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display-timer": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-timer": ["80px", { "lineHeight": "96px", "letterSpacing": "-0.04em", "fontWeight": "300" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glow-effect {
+            box-shadow: 0 0 60px 20px #D2F1F8;
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .animate-breathe {
+            animation: breathe 4.5s ease-in-out infinite;
+        }
+        @keyframes ripple-expand {
+            0% { transform: scale(0); opacity: 0.5; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple-expand 0.6s ease-out;
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 dark:bg-surface-dim/60 backdrop-blur-xl bg-transparent flex items-center justify-between px-container-margin h-16 w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="waves">waves</span>
+<h1 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary dark:text-primary-fixed tracking-tight">Shower Care</h1>
+</div>
+<div>
+<!-- Additional top actions could go here, left empty for minimalism -->
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-container-margin pt-24 pb-24 h-screen">
+<!-- Recommendation Badge -->
+<div id="recommendedTimeBadge" class="mb-section-gap bg-[#F0F4F1] px-6 py-2 rounded-full text-[#1E293B] font-body-md text-body-md shadow-[0px_12px_32px_rgba(30,41,59,0.04)]">
+            권장 시간 · --분
+        </div>
+<!-- Start Shower CTA -->
+<div class="relative group cursor-pointer active:scale-95 transition-transform duration-300 ease-out flex items-center justify-center animate-breathe">
+<!-- Glow background -->
+<div class="absolute inset-0 rounded-full glow-effect opacity-70 group-hover:opacity-100 transition-opacity duration-500"></div>
+<!-- Button Surface -->
+<a role="button" id="start-shower-btn" class="relative w-48 h-48 rounded-full flex flex-col items-center justify-center gap-2 shadow-[0px_12px_32px_rgba(30,41,59,0.08)] z-10 overflow-hidden cursor-pointer hover:opacity-95 active:scale-95 transition-all duration-200" style="background: radial-gradient(circle at 25% 25%, #a6f5ff, #4fb3bf);">
+  <span class="material-symbols-outlined text-4xl mb-1 text-on-primary" style='font-variation-settings: "FILL" 1;'>water_drop</span>
+  <span class="font-headline-md text-headline-md-mobile text-on-primary">샤워 시작</span>
+</a>
+</div>
+<!-- Simulation Link -->
+<div class="mt-section-gap flex flex-col items-center gap-1">
+<a role="button" id="startSimBtn" class="text-[#1E293B] font-body-lg text-body-lg hover:opacity-80 transition-opacity flex items-center gap-2 group cursor-pointer">
+  시뮬레이션 시작
+  <span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity transform translate-x-0 group-hover:translate-x-1 duration-300">arrow_forward</span>
+</a>
+<span class="text-[#1E293B] opacity-60 font-body-md text-sm">데모 모드 · 탭하여 시뮬레이션</span>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-gutter py-4 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-2xl bg-surface/80 dark:bg-surface-dim/80 shadow-[0px_-12px_32px_rgba(30,41,59,0.04)] fixed bottom-0 w-full z-50 rounded-t-xl md:hidden">
+<!-- Active Tab: Home -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-tertiary-container/20 dark:bg-tertiary-fixed-dim/10 rounded-full px-6 py-2 active:scale-90 transition-transform duration-300 ease-out hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#"><span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>home</span><span class="font-label-caps text-label-caps mt-1">Home</span></a>
+<!-- Inactive Tab: History -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim opacity-60 active:scale-90 transition-transform duration-300 ease-out hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#"><span class="material-symbols-outlined">history</span><span class="font-label-caps text-label-caps mt-1">History</span></a>
+<!-- Inactive Tab: Settings -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim opacity-60 active:scale-90 transition-transform duration-300 ease-out hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#"><span class="material-symbols-outlined">settings</span><span class="font-label-caps text-label-caps mt-1">Settings</span></a>
+</nav>
+<!-- Side Nav for Desktop (Hidden on mobile) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-16 bottom-0 w-64 bg-surface-bright border-r border-outline-variant/20 pt-8 px-4 z-40">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary bg-tertiary-container/20 font-body-md text-body-md hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>water_full</span>
+                Home
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+                History
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+</nav>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const badge = document.getElementById('recommendedTimeBadge');
+        if (!badge) return;
+
+        const recommendedSeconds = Number(sessionStorage.getItem('recommended_seconds')) || 480;
+        const minutes = Math.floor(recommendedSeconds / 60);
+        const seconds = recommendedSeconds % 60;
+        const formattedTime = seconds > 0 ? `${minutes}\uBD84 ${seconds}\uCD08` : `${minutes}\uBD84`;
+        badge.textContent = `\uAD8C\uC7A5 \uC2DC\uAC04 \u00B7 ${formattedTime}`;
+    });
+
+    document.getElementById('start-shower-btn').addEventListener('click', function(e) {
+        let ripple = document.createElement('div');
+        ripple.classList.add('ripple');
+        let rect = this.getBoundingClientRect();
+        let size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = e.clientX - rect.left - size/2 + 'px';
+        ripple.style.top = e.clientY - rect.top - size/2 + 'px';
+        this.appendChild(ripple);
+        setTimeout(() => {
+            ripple.remove();
+        }, 600);
+    });
+    document.getElementById('startSimBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+
+  sessionStorage.setItem('shower_time', '0');
+
+  const targetUrl = 'active_detection_state.html';
+
+  if (window.ScreenBridge && typeof window.ScreenBridge.navigateTo === 'function') {
+    window.ScreenBridge.navigateTo(targetUrl);
+  } else {
+    window.location.href = targetUrl;
+  }
+});
+document.getElementById('start-shower-btn').addEventListener('click', (e) => {
+  e.preventDefault();
+
+  sessionStorage.removeItem('shower_time');
+  sessionStorage.setItem('shower_time', '0');
+
+  if (typeof startShowerTimer === 'function') {
+    startShowerTimer();
+  } else if (window.ScreenBridge && typeof window.ScreenBridge.navigateTo === 'function') {
+    window.ScreenBridge.navigateTo('active_detection_state.html');
+  } else {
+    window.location.href = 'active_detection_state.html';
+  }
+});
+</script>
+<script src="
+./screen-bridge.js"></script></body></html>

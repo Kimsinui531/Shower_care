@@ -1,0 +1,339 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Shower Care - Skin Concerns</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#d8e3fb",
+                        "on-tertiary-container": "#223f45",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-fixed-variant": "#004f56",
+                        "primary-container": "#4fb3bf",
+                        "primary": "#006972",
+                        "on-secondary-fixed": "#181d1b",
+                        "surface": "#f9f9ff",
+                        "inverse-primary": "#74d5e1",
+                        "secondary-fixed-dim": "#c3c7c5",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#91f1fe",
+                        "on-secondary-fixed-variant": "#434846",
+                        "on-primary-fixed": "#001f23",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#adccd3",
+                        "on-surface": "#111c2d",
+                        "on-background": "#111c2d",
+                        "secondary": "#5b5f5d",
+                        "surface-container": "#e7eeff",
+                        "surface-dim": "#cfdaf2",
+                        "error": "#ba1a1a",
+                        "tertiary": "#466369",
+                        "tertiary-fixed": "#c9e8ef",
+                        "outline-variant": "#bdc9ca",
+                        "inverse-on-surface": "#ecf1ff",
+                        "surface-container-high": "#dee8ff",
+                        "on-surface-variant": "#3e494a",
+                        "on-primary-container": "#004248",
+                        "on-tertiary-fixed": "#001f25",
+                        "secondary-fixed": "#dfe3e1",
+                        "primary-fixed-dim": "#74d5e1",
+                        "surface-variant": "#d8e3fb",
+                        "inverse-surface": "#263143",
+                        "on-tertiary-fixed-variant": "#2f4b51",
+                        "surface-tint": "#006972",
+                        "outline": "#6e797b",
+                        "secondary-container": "#dadedb",
+                        "on-secondary-container": "#5d6260",
+                        "tertiary-container": "#8caab1",
+                        "surface-container-low": "#f0f3ff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "soft-sage": "#F0F4F1",
+                        "aqua-teal": "#4FB3BF",
+                        "aqua-glow": "#D2F1F8",
+                        "deep-slate": "#1E293B"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "container-margin": "24px",
+                        "card-padding": "24px",
+                        "gutter": "16px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-timer": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "display-timer": ["80px", { "lineHeight": "96px", "letterSpacing": "-0.04em", "fontWeight": "300" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9f9ff;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Choice Card Animations */
+        .choice-card {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: scale(1);
+            border: 2px solid transparent;
+        }
+        .choice-card:active {
+            transform: scale(0.96);
+        }
+        .choice-card.selected {
+            background-color: #E6F7FF; /* soft pastel aqua-teal */
+            border-color: #4FB3BF;
+            box-shadow: 0 12px 32px rgba(30, 41, 59, 0.04);
+        }
+        .choice-card.selected .material-symbols-outlined {
+            color: #4FB3BF;
+            font-variation-settings: 'FILL' 1, 'wght' 400;
+        }
+        .choice-card.selected .label-text {
+            color: #4FB3BF;
+            font-weight: 600;
+        }
+
+        /* Button Animation */
+        .continue-btn {
+            transition: all 0.3s ease;
+            transform: translateY(0);
+            border: none;
+        }
+        .continue-btn:active:not(:disabled):not(.is-disabled) {
+            transform: scale(0.98);
+        }
+        .continue-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: translateY(10px);
+        }
+        .continue-btn.is-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: translateY(10px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface antialiased min-h-screen flex flex-col relative pb-container-margin">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 dark:bg-surface-dim/60 backdrop-blur-xl">
+<div class="flex items-center justify-between px-container-margin h-16 w-full max-w-full">
+<a href="javascript:history.back()" aria-label="Go back" class="text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200 w-10 h-10 flex items-center justify-center -ml-2 rounded-full cursor-pointer">
+  <span class="material-symbols-outlined">arrow_back</span>
+</a>
+<h1 class="font-headline-md text-headline-md font-semibold text-primary dark:text-primary-fixed">Shower Care</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-container-margin pt-28 pb-container-margin w-full max-w-2xl mx-auto flex flex-col justify-center">
+<!-- Header Section -->
+<div class="mb-section-gap text-center">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-deep-slate mb-stack-sm tracking-tight whitespace-nowrap">오늘 피부 고민이 있나요?</h2>
+<p class="font-body-md text-body-md text-secondary">해당하는 항목을 모두 선택하세요.</p>
+</div>
+<!-- Bento Grid / Choices -->
+<div class="grid grid-cols-2 gap-gutter">
+<!-- Choice: Dryness -->
+<button aria-pressed="false" class="choice-card bg-soft-sage rounded-2xl p-card-padding flex flex-col items-center justify-center aspect-square text-center focus:outline-none focus:ring-2 focus:ring-aqua-teal/50 shadow-[0px_12px_32px_rgba(30,41,59,0.04)]" data-value="dryness">
+<div class="w-16 h-16 rounded-full bg-white/50 flex items-center justify-center mb-stack-md transition-colors duration-300">
+<span class="material-symbols-outlined text-4xl text-secondary transition-colors duration-300">water_drop</span>
+</div>
+<span class="label-text font-body-md text-body-md text-deep-slate transition-colors duration-300">건조함</span>
+</button>
+<!-- Choice: Tightness -->
+<button aria-pressed="false" class="choice-card bg-soft-sage rounded-2xl p-card-padding flex flex-col items-center justify-center aspect-square text-center focus:outline-none focus:ring-2 focus:ring-aqua-teal/50 shadow-[0px_12px_32px_rgba(30,41,59,0.04)]" data-value="tightness">
+<div class="w-16 h-16 rounded-full bg-white/50 flex items-center justify-center mb-stack-md transition-colors duration-300">
+<span class="material-symbols-outlined text-4xl text-secondary transition-colors duration-300">compress</span>
+</div>
+<span class="label-text font-body-md text-body-md text-deep-slate transition-colors duration-300">당김</span>
+</button>
+<!-- Choice: Sensitivity -->
+<button aria-pressed="false" class="choice-card bg-soft-sage rounded-2xl p-card-padding flex flex-col items-center justify-center aspect-square text-center focus:outline-none focus:ring-2 focus:ring-aqua-teal/50 shadow-[0px_12px_32px_rgba(30,41,59,0.04)]" data-value="sensitivity">
+<div class="w-16 h-16 rounded-full bg-white/50 flex items-center justify-center mb-stack-md transition-colors duration-300">
+<span class="material-symbols-outlined text-4xl text-secondary transition-colors duration-300">touch_app</span>
+</div>
+<span class="label-text font-body-md text-body-md text-deep-slate transition-colors duration-300">민감함</span>
+</button>
+<!-- Choice: Redness -->
+<button aria-pressed="false" class="choice-card bg-soft-sage rounded-2xl p-card-padding flex flex-col items-center justify-center aspect-square text-center focus:outline-none focus:ring-2 focus:ring-aqua-teal/50 shadow-[0px_12px_32px_rgba(30,41,59,0.04)]" data-value="redness">
+<div class="w-16 h-16 rounded-full bg-white/50 flex items-center justify-center mb-stack-md transition-colors duration-300">
+<span class="material-symbols-outlined text-4xl text-secondary transition-colors duration-300">emergency</span>
+</div>
+<span class="label-text font-body-md text-body-md text-deep-slate transition-colors duration-300">붉어짐</span>
+</button>
+<!-- Choice: Acne -->
+<button aria-pressed="false" class="choice-card bg-soft-sage rounded-2xl p-card-padding flex flex-col items-center justify-center aspect-square text-center focus:outline-none focus:ring-2 focus:ring-aqua-teal/50 shadow-[0px_12px_32px_rgba(30,41,59,0.04)]" data-value="acne">
+<div class="w-16 h-16 rounded-full bg-white/50 flex items-center justify-center mb-stack-md transition-colors duration-300">
+<span class="material-symbols-outlined text-4xl text-secondary transition-colors duration-300">lens_blur</span>
+</div>
+<span class="label-text font-body-md text-body-md text-deep-slate transition-colors duration-300">트러블</span>
+</button>
+<!-- Choice: Dullness -->
+<button aria-pressed="false" class="choice-card bg-soft-sage rounded-2xl p-card-padding flex flex-col items-center justify-center aspect-square text-center focus:outline-none focus:ring-2 focus:ring-aqua-teal/50 shadow-[0px_12px_32px_rgba(30,41,59,0.04)]" data-value="dullness">
+<div class="w-16 h-16 rounded-full bg-white/50 flex items-center justify-center mb-stack-md transition-colors duration-300">
+<span class="material-symbols-outlined text-4xl text-secondary transition-colors duration-300">brightness_5</span>
+</div>
+<span class="label-text font-body-md text-body-md text-deep-slate transition-colors duration-300">칙칙함</span>
+</button>
+</div>
+<a href="animated_microphone_permission.html" class="continue-btn mt-12 mb-8 w-full h-16 rounded-2xl bg-aqua-teal text-white font-semibold text-lg shadow-[0px_12px_32px_rgba(30,41,59,0.04)] focus:outline-none focus:ring-4 focus:ring-aqua-teal/30 flex items-center justify-center" id="continueBtn">
+  계속하기
+</a></main>
+<!-- Fixed Bottom Action -->
+
+<!-- Note: BottomNavBar is intentionally suppressed here because this is a transactional onboarding/setup flow, not a top-level destination. -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const choiceCards = document.querySelectorAll('.choice-card');
+            const continueBtn = document.getElementById('continueBtn');
+            const concernMap = {
+                dryness: 'dry',
+                tightness: 'tight',
+                sensitivity: 'sensitive',
+                redness: 'redness',
+                acne: 'acne',
+                dullness: 'dullness',
+            };
+            let selectedCount = 0;
+
+            function getSelectedConcerns() {
+                return [...choiceCards]
+                    .filter(card => card.classList.contains('selected'))
+                    .map(card => concernMap[card.dataset.value] || card.dataset.value)
+                    .filter(Boolean);
+            }
+
+            function navigateToPermission() {
+                if (window.ScreenBridge && typeof window.ScreenBridge.navigateTo === 'function') {
+                    window.ScreenBridge.navigateTo('animated_microphone_permission.html');
+                } else {
+                    window.location.href = 'animated_microphone_permission.html';
+                }
+            }
+
+            async function saveShowerPlan(selectedConcerns) {
+                sessionStorage.setItem('skin_concerns', JSON.stringify(selectedConcerns));
+
+                try {
+                    const response = await fetch('/api/shower-plan', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            concerns: selectedConcerns,
+                        }),
+                    });
+
+                    if (!response.ok) throw new Error('Failed to fetch shower plan');
+
+                    const data = await response.json();
+                    const recommendedSeconds = Number(data.recommended_seconds);
+
+                    if (!Number.isFinite(recommendedSeconds) || recommendedSeconds <= 0 || typeof data.reason !== 'string') {
+                        throw new Error('Invalid shower plan response');
+                    }
+
+                    sessionStorage.setItem('recommended_seconds', String(recommendedSeconds));
+                    sessionStorage.setItem('recommendation_reason', data.reason);
+                    console.log('[ShowerCare] shower plan source=backend');
+                } catch (error) {
+                    sessionStorage.setItem('recommended_seconds', '480');
+                    sessionStorage.removeItem('recommendation_reason');
+                    console.log('[ShowerCare] shower plan source=fallback');
+                }
+            }
+
+            function updateContinueState() {
+                const isEnabled = selectedCount > 0;
+                continueBtn.toggleAttribute('disabled', !isEnabled);
+                continueBtn.setAttribute('aria-disabled', String(!isEnabled));
+                continueBtn.classList.toggle('is-disabled', !isEnabled);
+                continueBtn.style.boxShadow = isEnabled
+                    ? '0 0 40px rgba(210, 241, 248, 0.6), 0px 12px 32px rgba(30,41,59,0.04)'
+                    : '0px 12px 32px rgba(30,41,59,0.04)';
+            }
+
+            updateContinueState();
+
+            continueBtn.addEventListener('click', async (event) => {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+
+                if (selectedCount <= 0) return;
+
+                await saveShowerPlan(getSelectedConcerns());
+                navigateToPermission();
+            }, true);
+
+            choiceCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const isSelected = card.classList.contains('selected');
+                    
+                    if (isSelected) {
+                        card.classList.remove('selected');
+                        card.setAttribute('aria-pressed', 'false');
+                        selectedCount--;
+                    } else {
+                        card.classList.add('selected');
+                        card.setAttribute('aria-pressed', 'true');
+                        selectedCount++;
+                    }
+
+                    updateContinueState();
+                });
+            });
+        });
+    </script>
+
+
+
+
+
+
+<script src="./screen-bridge.js"></script></body></html>

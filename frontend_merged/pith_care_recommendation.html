@@ -1,0 +1,236 @@
+<!DOCTYPE html><html class="light" lang="ko" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Pith 케어 추천</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#dee8ff",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#3e494a",
+                        "tertiary-fixed-dim": "#adccd3",
+                        "inverse-surface": "#263143",
+                        "surface-dim": "#cfdaf2",
+                        "secondary": "#5b5f5d",
+                        "on-surface": "#111c2d",
+                        "on-secondary-fixed-variant": "#434846",
+                        "on-primary-fixed-variant": "#004f56",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "background": "#f9f9ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#5d6260",
+                        "surface-container-low": "#f0f3ff",
+                        "on-error-container": "#93000a",
+                        "on-background": "#111c2d",
+                        "primary": "#006972",
+                        "on-tertiary-container": "#223f45",
+                        "tertiary-fixed": "#c9e8ef",
+                        "secondary-container": "#dadedb",
+                        "outline-variant": "#bdc9ca",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e7eeff",
+                        "primary-fixed-dim": "#74d5e1",
+                        "inverse-primary": "#74d5e1",
+                        "on-primary-fixed": "#001f23",
+                        "on-tertiary-fixed": "#001f25",
+                        "on-tertiary-fixed-variant": "#2f4b51",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary": "#466369",
+                        "surface-tint": "#006972",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#004248",
+                        "outline": "#6e797b",
+                        "tertiary-container": "#8caab1",
+                        "surface-variant": "#d8e3fb",
+                        "inverse-on-surface": "#ecf1ff",
+                        "primary-fixed": "#91f1fe",
+                        "secondary-fixed": "#dfe3e1",
+                        "on-secondary-fixed": "#181d1b",
+                        "primary-container": "#4fb3bf",
+                        "secondary-fixed-dim": "#c3c7c5",
+                        "surface": "#f9f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "48px",
+                        "stack-sm": "8px",
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "stack-md": "16px",
+                        "card-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "display-timer": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "display-timer": ["80px", { "lineHeight": "96px", "letterSpacing": "-0.04em", "fontWeight": "300" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/60 dark:bg-background/60 backdrop-blur-xl shadow-[0px_12px_32px_rgba(30,41,59,0.04)] flex">
+<div class="flex justify-between items-center px-container-margin h-16 w-full">
+<div class="flex items-center gap-stack-sm text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined font-variation-settings-'FILL' 1" data-icon="water_drop">water_drop</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">샤워 케어</h1>
+<div class="w-6"></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-container-margin md:pt-24 pb-section-gap max-w-4xl mx-auto space-y-section-gap pt-24">
+<!-- Header Section -->
+<section class="text-center md:text-left mt-section-gap">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-background mb-stack-sm">
+                샤워 후 건조함을 위한 편안한 케어
+            </h2>
+<p class="font-body-lg text-body-lg text-secondary">
+                따뜻한 물에 노출된 뒤, 피부 본연의 균형을 되찾도록 수분 케어를 제안해 드려요.
+            </p>
+</section>
+<!-- Product Carousel Section -->
+<section class="space-y-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-background px-2">Pith 스킨케어 루틴</h3>
+<div class="flex overflow-x-auto hide-scrollbar gap-gutter pb-4 snap-x snap-mandatory -mx-container-margin px-container-margin">
+<!-- Product Card 1 -->
+<div class="snap-center shrink-0 w-[80%] bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(30,41,59,0.04)] p-card-padding flex flex-col items-center text-center">
+<div class="w-32 h-32 mb-stack-md rounded-full bg-[#dff5f7] flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-6xl">water_drop</span>
+</div>
+<h4 class="font-body-lg text-body-lg font-medium text-on-surface mb-stack-sm">아우라 하이드레이터</h4>
+<p class="font-body-md text-body-md text-secondary line-clamp-2">따뜻한 물에 노출된 뒤 피부에 영양과 수분을 채워주세요.</p>
+</div>
+<!-- Product Card 2 -->
+<div class="snap-center shrink-0 w-[80%] bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(30,41,59,0.04)] p-card-padding flex flex-col items-center text-center">
+<div class="w-32 h-32 mb-stack-md rounded-full bg-[#edf3e8] flex items-center justify-center text-[#5a795b]">
+<span class="material-symbols-outlined text-6xl">cleaning_services</span>
+</div>
+<h4 class="font-body-lg text-body-lg font-medium text-on-surface mb-stack-sm">실크 클렌저</h4>
+<p class="font-body-md text-body-md text-secondary line-clamp-2">피부 장벽은 지키면서 노폐물을 부드럽게 씻어냅니다.</p>
+</div>
+<!-- Product Card 3 -->
+<div class="snap-center shrink-0 w-[80%] bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(30,41,59,0.04)] p-card-padding flex flex-col items-center text-center">
+<div class="w-32 h-32 mb-stack-md rounded-full bg-[#e2f3f1] flex items-center justify-center text-[#287a78]">
+<span class="material-symbols-outlined text-6xl">spa</span>
+</div>
+<h4 class="font-body-lg text-body-lg font-medium text-on-surface mb-stack-sm">카밍 세럼</h4>
+<p class="font-body-md text-body-md text-secondary line-clamp-2">열로 인한 민감함과 붉어짐을 편안하게 진정시켜 줍니다.</p>
+</div>
+</div><div class="flex justify-center gap-2 mt-stack-sm mb-stack-md">
+    <div class="w-2 h-2 rounded-full bg-primary"></div>
+    <div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+    <div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+</div>
+</section>
+<!-- Tips Section -->
+<section class="bg-[#F0F4F1] rounded-xl p-card-padding flex flex-col gap-stack-md shadow-[0px_12px_32px_rgba(30,41,59,0.04)]">
+<h3 class="font-headline-md text-headline-md text-[#111c2d] flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary" data-icon="spa">spa</span>
+                부드러운 케어 습관
+            </h3>
+<ul class="space-y-stack-md">
+<li class="flex items-start gap-stack-sm">
+<span class="material-symbols-outlined text-tertiary-container mt-1 text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md text-[#3e494a]">부드러운 수건으로 톡톡 두드려 말리고, 문지르지 마세요.</span>
+</li>
+<li class="flex items-start gap-stack-sm">
+<span class="material-symbols-outlined text-tertiary-container mt-1 text-sm" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-body-md text-[#3e494a]">피부가 촉촉할 때 보습제를 발라 수분을 지켜주세요.</span>
+</li>
+</ul>
+</section>
+<!-- Wellness Note -->
+<section class="space-y-stack-md">
+<p class="font-label-caps text-label-caps text-center text-secondary/70 uppercase">
+                이 내용은 웰니스 제안이며 의학적 조언이 아닙니다.
+            </p>
+</section>
+</main>
+<!-- BottomNavBar -->
+
+
+
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const skinCondition = sessionStorage.getItem('skin_condition') || 'normal';
+    const recommendationElements = document.querySelectorAll('.snap-center p.line-clamp-2');
+
+    fetch('/api/pith-recommend', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            skin_condition: skinCondition,
+        }),
+    })
+        .then(response => {
+            if (!response.ok) throw new Error('Failed to fetch Pith recommendations');
+            return response.json();
+        })
+        .then(data => {
+            if (!data || !Array.isArray(data.recommendations) || data.recommendations.length !== 3) {
+                return;
+            }
+
+            data.recommendations.forEach((recommendation, index) => {
+                if (recommendationElements[index] && typeof recommendation === 'string' && recommendation.trim()) {
+                    recommendationElements[index].textContent = recommendation;
+                }
+            });
+        })
+        .catch(error => {
+            console.warn('Using fallback Pith recommendations:', error);
+        });
+});
+</script>
+<script src="./screen-bridge.js"></script></body></html>

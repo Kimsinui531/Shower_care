@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.zip
+.codex/
+.vscode/
+frontend/
+frontend_new/
+frontend_backup_before_merge/
+shower-care-share/

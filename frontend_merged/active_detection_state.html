@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shower Care - Active Detection</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-surface": "#111c2d",
+                            "tertiary-fixed-dim": "#adccd3",
+                            "surface-variant": "#d8e3fb",
+                            "secondary-fixed-dim": "#c3c7c5",
+                            "surface-tint": "#006972",
+                            "inverse-on-surface": "#ecf1ff",
+                            "primary-fixed-dim": "#74d5e1",
+                            "on-error-container": "#93000a",
+                            "on-secondary-container": "#5d6260",
+                            "secondary": "#5b5f5d",
+                            "background": "#f9f9ff",
+                            "on-primary-container": "#004248",
+                            "tertiary-container": "#8caab1",
+                            "tertiary-fixed": "#c9e8ef",
+                            "tertiary": "#466369",
+                            "surface-container-high": "#dee8ff",
+                            "on-secondary-fixed-variant": "#434846",
+                            "secondary-fixed": "#dfe3e1",
+                            "on-secondary": "#ffffff",
+                            "on-primary-fixed": "#001f23",
+                            "outline-variant": "#bdc9ca",
+                            "error-container": "#ffdad6",
+                            "primary-fixed": "#91f1fe",
+                            "primary": "#006972",
+                            "surface-container-low": "#f0f3ff",
+                            "secondary-container": "#dadedb",
+                            "on-tertiary": "#ffffff",
+                            "on-background": "#111c2d",
+                            "surface-bright": "#f9f9ff",
+                            "surface-container-lowest": "#ffffff",
+                            "on-tertiary-container": "#223f45",
+                            "on-primary": "#ffffff",
+                            "on-error": "#ffffff",
+                            "inverse-primary": "#74d5e1",
+                            "primary-container": "#4fb3bf",
+                            "on-tertiary-fixed-variant": "#2f4b51",
+                            "surface-container": "#e7eeff",
+                            "surface": "#f9f9ff",
+                            "error": "#ba1a1a",
+                            "inverse-surface": "#263143",
+                            "surface-container-highest": "#d8e3fb",
+                            "on-tertiary-fixed": "#001f25",
+                            "on-primary-fixed-variant": "#004f56",
+                            "on-secondary-fixed": "#181d1b",
+                            "surface-dim": "#cfdaf2",
+                            "outline": "#6e797b",
+                            "on-surface-variant": "#3e494a"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "gutter": "16px",
+                            "card-padding": "24px",
+                            "stack-sm": "8px",
+                            "container-margin": "24px",
+                            "stack-md": "16px",
+                            "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                            "headline-lg": [
+                                    "Plus Jakarta Sans"
+                            ],
+                            "headline-lg-mobile": [
+                                    "Plus Jakarta Sans"
+                            ],
+                            "display-timer": [
+                                    "Plus Jakarta Sans"
+                            ],
+                            "headline-md": [
+                                    "Plus Jakarta Sans"
+                            ],
+                            "body-lg": [
+                                    "Plus Jakarta Sans"
+                            ],
+                            "body-md": [
+                                    "Plus Jakarta Sans"
+                            ],
+                            "label-caps": [
+                                    "Plus Jakarta Sans"
+                            ]
+                    },
+                    "fontSize": {
+                            "headline-lg": [
+                                    "32px",
+                                    {
+                                            "lineHeight": "40px",
+                                            "letterSpacing": "-0.02em",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "headline-lg-mobile": [
+                                    "28px",
+                                    {
+                                            "lineHeight": "36px",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "display-timer": [
+                                    "80px",
+                                    {
+                                            "lineHeight": "96px",
+                                            "letterSpacing": "-0.04em",
+                                            "fontWeight": "300"
+                                    }
+                            ],
+                            "headline-md": [
+                                    "24px",
+                                    {
+                                            "lineHeight": "32px",
+                                            "fontWeight": "500"
+                                    }
+                            ],
+                            "body-lg": [
+                                    "18px",
+                                    {
+                                            "lineHeight": "28px",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "body-md": [
+                                    "16px",
+                                    {
+                                            "lineHeight": "24px",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "label-caps": [
+                                    "12px",
+                                    {
+                                            "lineHeight": "16px",
+                                            "letterSpacing": "0.08em",
+                                            "fontWeight": "700"
+                                    }
+                            ]
+                    }
+            },
+                },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+
+        #waterVisualOverlay {
+            background:
+                radial-gradient(circle at 50% 62%, rgba(145, 241, 254, var(--water-radial-alpha)), transparent var(--water-radial-size)),
+                linear-gradient(180deg, rgba(249, 249, 255, 0.28) 0%, rgba(210, 241, 248, 0.18) 58%, rgba(79, 179, 191, 0.22) 100%);
+            opacity: var(--water-overlay-opacity);
+            transform: scale(var(--water-overlay-scale));
+            transition: opacity 900ms ease, filter 900ms ease;
+        }
+
+        body[data-water-state="calibrating"] #waterVisualOverlay,
+        body[data-water-state="waiting"] #waterVisualOverlay {
+            opacity: 0.32;
+            filter: saturate(0.9);
+        }
+
+        body[data-water-state="water"] #waterVisualOverlay {
+            filter: saturate(var(--water-saturate)) brightness(var(--water-brightness));
+            animation: waterFlow var(--water-flow-duration) ease-in-out infinite alternate;
+        }
+
+        body[data-water-state="silence"] #waterVisualOverlay {
+            opacity: var(--water-overlay-opacity);
+            filter: saturate(0.82) brightness(1.02);
+        }
+
+        body[data-water-state="water"] #waterStatusDot {
+            background-color: #4fb3bf;
+            box-shadow: 0 0 var(--water-dot-shadow-size) rgba(79, 179, 191, var(--water-dot-shadow-opacity));
+            opacity: var(--water-dot-opacity);
+        }
+
+        body[data-water-state="silence"] #waterStatusDot {
+            background-color: #8caab1;
+            animation-duration: 3.4s;
+            opacity: 0.72;
+        }
+
+        body[data-water-state="water"] #timerGlow {
+            opacity: var(--water-glow-opacity);
+            transform: translate(-50%, -50%) scale(var(--water-glow-scale));
+            animation: glowBreathe 4.5s ease-in-out infinite;
+        }
+
+        body[data-water-state="silence"] #timerGlow {
+            opacity: 0.16;
+            transform: translate(-50%, -50%) scale(0.96);
+        }
+
+        @keyframes waterFlow {
+            0% { transform: translate3d(-1.5%, 0, 0) scale(var(--water-overlay-scale)); }
+            100% { transform: translate3d(1.5%, -1%, 0) scale(calc(var(--water-overlay-scale) + 0.03)); }
+        }
+
+        @keyframes glowBreathe {
+            0%, 100% { opacity: 0.28; transform: translate(-50%, -50%) scale(1.02); }
+            50% { opacity: 0.44; transform: translate(-50%, -50%) scale(1.12); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pulse-dot,
+            body[data-water-state="water"] #waterVisualOverlay,
+            body[data-water-state="water"] #timerGlow {
+                animation: none;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+      --water-intensity: 0;
+      --water-overlay-opacity: 0.32;
+      --water-overlay-scale: 1;
+      --water-radial-alpha: 0.28;
+      --water-radial-size: 34%;
+      --water-saturate: 1;
+      --water-brightness: 1.02;
+      --water-glow-opacity: 0.2;
+      --water-glow-scale: 1;
+      --water-dot-opacity: 0.78;
+      --water-dot-shadow-size: 10px;
+      --water-dot-shadow-opacity: 0.18;
+      --water-flow-duration: 5.5s;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface h-screen w-screen overflow-hidden relative">
+<!-- Procedural Background Shader -->
+<div class="absolute inset-0 z-0">
+<!-- STITCH_SHADER_START:ANIMATION_11 class="absolute inset-0 w-full h-full opacity-60" -->
+<div class="absolute inset-0 w-full h-full opacity-60" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_11" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_11');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+varying vec2 v_texCoord;
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Create multiple layered waves
+    float wave1 = sin(uv.x * 3.0 + u_time * 0.8) * 0.05;
+    float wave2 = sin(uv.x * 5.0 - u_time * 1.2) * 0.03;
+    float wave3 = cos(uv.y * 2.0 + u_time * 0.5) * 0.02;
+    
+    float finalWave = uv.y + wave1 + wave2 + wave3;
+    
+    // Base color: Pure Water White to Aqua Teal
+    vec3 colorA = vec3(0.976, 0.976, 1.0); // surface
+    vec3 colorB = vec3(0.31, 0.702, 0.749); // #4FB3BF brand aqua
+    
+    float mask = smoothstep(0.4, 0.7, finalWave);
+    vec3 finalColor = mix(colorB, colorA, mask);
+    
+    // Add some subtle "shimmer" particles
+    float shimmer = sin(uv.x * 20.0 + u_time * 2.0) * cos(uv.y * 20.0 - u_time * 1.5);
+    finalColor += shimmer * 0.02 * (1.0 - mask);
+
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_11 -->
+</div>
+<div id="waterVisualOverlay" class="absolute inset-0 z-[1] pointer-events-none"></div>
+<!-- Main Canvas -->
+<main class="relative z-10 flex flex-col items-center justify-center h-full w-full px-gutter">
+<!-- Status Indicator -->
+<div class="flex items-center space-x-2 mb-stack-md">
+<div id="waterStatusDot" class="w-2 h-2 rounded-full bg-primary-container pulse-dot transition-all duration-700"></div>
+<span id="waterStatusText" class="font-label-caps text-label-caps text-on-surface-variant tracking-widest uppercase transition-colors duration-700">물소리를 기다리고 있어요...</span>
+</div>
+<!-- The Ritual Timer -->
+<div class="text-center">
+  <h1 id="timer" class="font-display-timer text-display-timer text-on-surface tracking-tighter transition-colors duration-300">00:00</h1>
+</div>
+<!-- Finish CTA -->
+<div class="mt-stack-lg flex justify-center">
+<a role="button" id="finishShowerBtn" class="font-body-md text-body-md text-white bg-primary-container hover:opacity-90 active:scale-[0.98] transition-all duration-200 px-6 py-3 rounded-full shadow-[0px_12px_32px_rgba(30,41,59,0.08)] inline-flex items-center justify-center cursor-pointer">
+  &#49380;&#50892; &#47560;&#52824;&#44592;</a>
+</div>
+<!-- Ambient Glow around timer (optional, subtle) -->
+<div id="timerGlow" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#D2F1F8] rounded-full blur-[60px] opacity-20 pointer-events-none -z-10 transition-all duration-1000"></div>
+</main>
+<script src="./screen-bridge.js"></script>
+<script>
+  let timerInterval = null;
+  let showerSeconds = parseInt(sessionStorage.getItem('shower_time'), 10) || 0;
+  const waterStateLabels = {
+    calibrating: '주변 소리를 확인하고 있어요...',
+    waiting: '물소리를 기다리고 있어요...',
+    water: '물소리가 감지되고 있어요',
+    silence: '물소리가 잠시 멈췄어요',
+  };
+  let targetIntensity = 0;
+  let displayedIntensity = 0;
+  let intensityAnimationId = null;
+
+  function clampIntensity(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return 0;
+    return Math.min(1, Math.max(0, number));
+  }
+
+  function applyWaterIntensity(intensity) {
+    const eased = intensity * intensity * (3 - 2 * intensity);
+
+    document.body.style.setProperty('--water-intensity', eased.toFixed(3));
+    document.body.style.setProperty('--water-overlay-opacity', (0.20 + eased * 0.58).toFixed(3));
+    document.body.style.setProperty('--water-overlay-scale', (1 + eased * 0.07).toFixed(3));
+    document.body.style.setProperty('--water-radial-alpha', (0.20 + eased * 0.52).toFixed(3));
+    document.body.style.setProperty('--water-radial-size', `${32 + eased * 32}%`);
+    document.body.style.setProperty('--water-saturate', (0.95 + eased * 0.5).toFixed(3));
+    document.body.style.setProperty('--water-brightness', (1.01 + eased * 0.08).toFixed(3));
+    document.body.style.setProperty('--water-glow-opacity', (0.16 + eased * 0.46).toFixed(3));
+    document.body.style.setProperty('--water-glow-scale', (0.95 + eased * 0.34).toFixed(3));
+    document.body.style.setProperty('--water-dot-opacity', (0.72 + eased * 0.28).toFixed(3));
+    document.body.style.setProperty('--water-dot-shadow-size', `${10 + eased * 34}px`);
+    document.body.style.setProperty('--water-dot-shadow-opacity', (0.18 + eased * 0.5).toFixed(3));
+    document.body.style.setProperty('--water-flow-duration', `${6 - eased * 2.4}s`);
+  }
+
+  function animateWaterIntensity() {
+    displayedIntensity += (targetIntensity - displayedIntensity) * 0.12;
+
+    if (Math.abs(targetIntensity - displayedIntensity) < 0.002) {
+      displayedIntensity = targetIntensity;
+    }
+
+    applyWaterIntensity(displayedIntensity);
+    intensityAnimationId = requestAnimationFrame(animateWaterIntensity);
+  }
+
+  function setWaterVisualState(state, intensity = 0) {
+    const nextState = waterStateLabels[state] ? state : 'waiting';
+    document.body.dataset.waterState = nextState;
+    targetIntensity = nextState === 'water' ? clampIntensity(intensity) : 0;
+
+    const statusText = document.getElementById('waterStatusText');
+    if (statusText) statusText.textContent = waterStateLabels[nextState];
+  }
+
+  setWaterVisualState('waiting');
+  animateWaterIntensity();
+
+  window.addEventListener('message', (event) => {
+    if (!event.data || event.data.type !== 'shower-care:water-visual-state') return;
+    setWaterVisualState(event.data.state, event.data.intensity);
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const timerElement = document.getElementById('timer');
+    if (!timerElement) return;
+
+    if (window.parent !== window) return;
+
+    timerInterval = setInterval(() => {
+      showerSeconds++;
+      sessionStorage.setItem('shower_time', showerSeconds);
+
+      const mins = String(Math.floor(showerSeconds / 60)).padStart(2, '0');
+      const secs = String(showerSeconds % 60).padStart(2, '0');
+
+      timerElement.textContent = `${mins}:${secs}`;
+      console.log(`[ShowerCare] timer tick source=active-frame elapsed=${showerSeconds}`);
+
+      if (showerSeconds >= 480) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        const targetUrl = 'target_reached_state.html?time=' + showerSeconds;
+
+        if (window.ScreenBridge && typeof window.ScreenBridge.navigateTo === 'function') {
+          window.ScreenBridge.navigateTo(targetUrl);
+        } else {
+          window.location.href = targetUrl;
+        }
+      }
+    }, 1000);
+  });
+
+  document.getElementById('finishShowerBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+
+  if (window.parent !== window) return;
+
+  if (typeof timerInterval !== 'undefined') {
+    clearInterval(timerInterval);
+  }
+
+  const currentSeconds = window.parent !== window
+    ? (parseInt(sessionStorage.getItem('shower_time'), 10) || 0)
+    : showerSeconds;
+  sessionStorage.setItem('shower_time', currentSeconds);
+
+  const targetUrl = `refined_shower_result_summary.html?time=${currentSeconds}`;
+
+  if (window.ScreenBridge && typeof window.ScreenBridge.navigateTo === 'function') {
+    window.ScreenBridge.navigateTo(targetUrl);
+  } else {
+    window.location.href = targetUrl;
+  }
+});
+</script></body></html>

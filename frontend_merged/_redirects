@@ -1,0 +1,2 @@
+/api/*  http://1.201.116.160:8000/api/:splat  200
+/health  http://1.201.116.160:8000/health  200
